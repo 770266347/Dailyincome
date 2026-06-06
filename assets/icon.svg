@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="每日收入图标">
+  <rect width="1024" height="1024" rx="160" fill="#166534"/>
+  <rect x="176" y="208" width="672" height="640" rx="72" fill="#f9fff9"/>
+  <path d="M268 208v-72m456 72v-72" stroke="#f2b84b" stroke-width="72" stroke-linecap="round"/>
+  <path d="M176 352h672" stroke="#cde6d3" stroke-width="48"/>
+  <path d="M512 454v286" stroke="#166534" stroke-width="78" stroke-linecap="round"/>
+  <path d="M416 520c0-58 48-94 112-94 48 0 84 18 112 46" fill="none" stroke="#166534" stroke-width="64" stroke-linecap="round"/>
+  <path d="M640 676c0 58-48 94-112 94-52 0-96-20-128-54" fill="none" stroke="#166534" stroke-width="64" stroke-linecap="round"/>
+  <path d="M328 352h344" stroke="#f2b84b" stroke-width="36" stroke-linecap="round"/>
+</svg>

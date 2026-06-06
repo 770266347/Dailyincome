@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#166534" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="每日收入" />
+    <title>每日收入</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/icon-192.png" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="summary" aria-labelledby="month-title">
+        <div class="month-row">
+          <button class="icon-button" id="prev-month" type="button" aria-label="上个月">‹</button>
+          <h1 id="month-title">每日收入</h1>
+          <button class="icon-button" id="next-month" type="button" aria-label="下个月">›</button>
+        </div>
+
+        <div class="total-box">
+          <span class="total-label">本月收入</span>
+          <strong id="month-total">¥0</strong>
+        </div>
+
+        <div class="backup-row">
+          <button class="backup-button" id="export-backup" type="button">导出备份</button>
+          <button class="backup-button" id="import-backup" type="button">导入恢复</button>
+          <input id="backup-file" type="file" accept="application/json,.json" hidden />
+        </div>
+
+        <button class="today-button" id="today-button" type="button">回到今天</button>
+      </section>
+
+      <section class="calendar" aria-label="收入日历">
+        <div class="weekday-row" aria-hidden="true">
+          <span>日</span>
+          <span>一</span>
+          <span>二</span>
+          <span>三</span>
+          <span>四</span>
+          <span>五</span>
+          <span>六</span>
+        </div>
+        <div class="day-grid" id="day-grid"></div>
+      </section>
+    </main>
+
+    <div class="dialog-layer" id="entry-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-date" hidden>
+      <form class="entry-form">
+        <div class="dialog-head">
+          <h2 id="dialog-date">记录收入</h2>
+          <button class="icon-button close-button" id="close-dialog" aria-label="关闭" type="button">×</button>
+        </div>
+
+        <div class="day-total-box">
+          <span>当天合计</span>
+          <strong id="day-total">¥0</strong>
+        </div>
+
+        <label class="amount-label" for="amount-input">新增一笔收入</label>
+        <div class="amount-input-wrap">
+          <span>¥</span>
+          <input
+            id="amount-input"
+            inputmode="decimal"
+            autocomplete="off"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="0"
+          />
+        </div>
+
+        <div class="quick-row" aria-label="常用金额">
+          <button type="button" data-add="50">+50</button>
+          <button type="button" data-add="100">+100</button>
+          <button type="button" data-add="500">+500</button>
+        </div>
+
+        <div class="entry-list-box">
+          <h3>当天明细</h3>
+          <ul class="entry-list" id="entry-list"></ul>
+        </div>
+
+        <div class="dialog-actions">
+          <button class="danger-button" id="delete-entry" type="button">清空当天</button>
+          <button class="save-button" id="save-entry" type="submit">添加一笔</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
